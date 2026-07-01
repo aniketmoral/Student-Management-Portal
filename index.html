@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Registration Form</title>
+        <link rel="stylesheet" href="style.css">
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"> 
+    </head>
+
+    <body>
+        <div class="container">
+            <h2>Registration Form</h2>
+
+            <form id="myForm">
+
+                <label>First Name:</label>
+                <input type="text" id="firstName">
+                <small class="error"></small>
+
+                <label>Last Name:</label>
+                <input type="text" id="lastname">
+                <small class="error"></small>
+
+                <label>Email:</label>
+                <input type="email" id="email">
+                <small class="error"></small>
+
+             <label>Password:</label>
+             <div class="password-box">
+                 <input type="password" id="password">
+                 <i class="fa-solid fa-eye eye" onclick="togglePassword('password', this)"></i> 
+                 <small class="error"></small> 
+                 </div> 
+
+            <label>Confirm Password:</label>
+            <div class="password-box">
+                <input type="password" id="confirmPassword">
+                <i class="fa-solid fa-eye eye" onclick="togglePassword('confirmPassword', this)"></i>
+                <small class="error"></small>
+            </div>
+            
+            <h3 id="successMsg"></h3>
+
+                <label>Gender:</label>
+                <select>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+                <button type="submit">Submit</button>
+
+                <p id="errorMsg"></p>
+
+            </form>
+        </div>
+
+        <script src="script.js"></script>
+
+    </body>
+    </html>
