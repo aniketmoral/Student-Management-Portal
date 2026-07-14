@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-bg" aria-hidden="true">
+      <div class="grid-lines"></div>
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+      <div class="orb orb-three"></div>
+      <div class="particle particle-a"></div>
+      <div class="particle particle-b"></div>
+      <div class="particle particle-c"></div>
+    </div>
+
+    <header class="topbar">
+      <a href="landing.html" class="brand">Student Management Portal</a>
+      <nav class="nav-links">
+        <a href="landing.html">Back to Home</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero-card">
+        <div class="hero-content">
+          <span class="badge">University Admission Portal</span>
+          <h1>Student Registration</h1>
+          <p>
+            Create a polished student profile with a secure and modern registration experience.
+          </p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-shield-halved"></i> Secure account setup</li>
+            <li><i class="fa-solid fa-mobile-screen"></i> Mobile-friendly experience</li>
+            <li><i class="fa-solid fa-graduation-cap"></i> Academic profile ready for future integration</li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <div class="form-heading">
+            <h2>Register Student</h2>
+            <p>Complete the form in a few simple steps.</p>
+          </div>
+
+          <form id="studentForm" novalidate>
+            <div class="wizard-progress" aria-label="Registration progress">
+              <div class="progress-meta">
+                <span id="progressLabel">Step 1 of 5</span>
+                <span id="progressPercent">20%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill"></div></div>
+              <ul class="step-indicator">
+                <li class="active"><span class="step-dot">1</span><span class="step-name">Personal</span></li>
+                <li><span class="step-dot">2</span><span class="step-name">Contact</span></li>
+                <li><span class="step-dot">3</span><span class="step-name">Academic</span></li>
+                <li><span class="step-dot">4</span><span class="step-name">Guardian</span></li>
+                <li><span class="step-dot">5</span><span class="step-name">Finish</span></li>
+              </ul>
+            </div>
+
+            <div class="step-panel active" data-step="1">
+              <div class="section-block">
+                <h3>Personal Information</h3>
+                <div class="grid two-col">
+                  <div class="field">
+                    <input id="studentId" name="studentId" type="text" readonly />
+                    <label for="studentId">Student ID</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <input id="firstName" name="firstName" type="text" placeholder=" " required />
+                    <label for="firstName">First Name</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <input id="lastName" name="lastName" type="text" placeholder=" " required />
+                    <label for="lastName">Last Name</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <input id="dob" name="dob" type="date" placeholder=" " required />
+                    <label for="dob">Date of Birth</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <select id="gender" name="gender" required>
+                      <option value="">Select Gender</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <label for="gender">Gender</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <select id="bloodGroup" name="bloodGroup" required>
+                      <option value="">Select Blood Group</option>
+                      <option value="A+">A+</option>
+                      <option value="A-">A-</option>
+                      <option value="B+">B+</option>
+                      <option value="B-">B-</option>
+                      <option value="O+">O+</option>
+                      <option value="O-">O-</option>
+                      <option value="AB+">AB+</option>
+                      <option value="AB-">AB-</option>
+                    </select>
+                    <label for="bloodGroup">Blood Group</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <select id="category" name="category" required>
+                      <option value="">Select Category</option>
+                      <option value="General">General</option>
+                      <option value="OBC">OBC</option>
+                      <option value="SC">SC</option>
+                      <option value="ST">ST</option>
+                      <option value="EWS">EWS</option>
+                    </select>
+                    <label for="category">Category</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+
+            <div class="step-panel" data-step="2">
+              <div class="section-block">
+                <h3>Contact Details</h3>
+                <div class="grid two-col">
+                  <div class="field">
+                    <input id="email" name="email" type="email" placeholder=" " required />
+                    <label for="email">Email</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <input id="mobile" name="mobile" type="tel" inputmode="numeric" placeholder=" " required />
+                    <label for="mobile">Mobile Number</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  
+                  <div class="field full-width">
+                    <textarea id="address" name="address" rows="3" placeholder=" " required></textarea>
+                    <label for="address">Address</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <input id="pincode" name="pincode" type="text" inputmode="numeric" placeholder=" " required />
+                    <label for="pincode">Pincode</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <input id="state" name="state" type="text" placeholder=" " required />
+                    <label for="state">State</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <input id="city" name="city" type="text" placeholder=" " required />
+                    <label for="city">City</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <input id="country" name="country" type="text" placeholder=" " required />
+                    <label for="country">Country</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-panel" data-step="3">
+              <div class="section-block">
+                <h3>Academic Details</h3>
+                <div class="grid two-col">
+                  <div class="field">
+                    <div class="custom-select">
+                      <input id="course" name="course" type="text" readonly placeholder=" " required />
+                      <label for="course">Course</label>
+                      <div class="select-dropdown" aria-hidden="true">
+                        <input type="text" class="search-input" placeholder="Search courses..." aria-label="Search courses" />
+                        <ul class="options-list"></ul>
+                      </div>
+                      <p class="error-message" aria-live="polite"></p>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <input id="department" name="department" type="text" placeholder=" " required readonly />
+                    <label for="department">Branch / Department</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <select id="semester" name="semester" required>
+                      <option value="">Select Semester</option>
+                    </select>
+                    <label for="semester">Semester</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <input id="rollNumber" name="rollNumber" type="text" placeholder=" " required />
+                    <label for="rollNumber">Roll Number</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <select id="admissionYear" name="admissionYear" required>
+                      <option value="">Select Year</option>
+                    </select>
+                    <label for="admissionYear">Admission Year</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-panel" data-step="4">
+              <div class="section-block">
+                <h3>Guardian Details</h3>
+                <div class="grid two-col">
+                  <div class="field">
+                    <input id="fatherName" name="fatherName" type="text" placeholder=" " required />
+                    <label for="fatherName">Father Name</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <input id="motherName" name="motherName" type="text" placeholder=" " required />
+                    <label for="motherName">Mother Name</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <input id="parentMobile" name="parentMobile" type="tel" inputmode="numeric" placeholder=" " required />
+                    <label for="parentMobile">Parent Mobile Number</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-block">
+                <h3>Account Details</h3>
+                <div class="grid two-col">
+                  <div class="field">
+                    <input id="username" name="username" type="text" placeholder=" " required />
+                    <label for="username">Username</label>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field password-field">
+                    <input id="password" name="password" type="password" placeholder=" " required />
+                    <label for="password">Password</label>
+                    <button type="button" class="toggle-password" data-target="password" aria-label="Toggle password visibility">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <p class="error-message" aria-live="polite"></p>
+                    <div class="strength-meter" aria-live="polite">
+                      <div class="strength-bar"></div>
+                      <span id="strengthText">Password strength</span>
+                    </div>
+                  </div>
+                  <div class="field password-field">
+                    <input id="confirmPassword" name="confirmPassword" type="password" placeholder=" " required />
+                    <label for="confirmPassword">Confirm Password</label>
+                    <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Toggle password visibility">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-panel" data-step="5">
+              <div class="section-block">
+                <h3>Profile</h3>
+                <div class="grid two-col">
+                  <div class="field file-field">
+                    <label class="file-label" for="photo">Upload Passport Size Photo</label>
+                    <input id="photo" name="photo" type="file" accept=".jpg,.jpeg,.png" required />
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                  <div class="field file-field">
+                    <label class="file-label" for="signature">Upload Signature</label>
+                    <input id="signature" name="signature" type="file" accept=".jpg,.jpeg,.png" required />
+                    <p class="error-message" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-block">
+                <h3>Terms & Conditions</h3>
+                <div class="terms-row">
+                  <input id="terms" name="terms" type="checkbox" />
+                  <label for="terms">I accept the terms and conditions.</label>
+                </div>
+                <p class="error-message terms-error" aria-live="polite"></p>
+              </div>
+
+              <div class="section-block review-section">
+                <h3>Review Details</h3>
+                <div id="reviewContent" class="review-card"></div>
+              </div>
+            </div>
+
+            <div class="button-row wizard-nav">
+              <button id="prevBtn" class="btn btn-secondary" type="button">Previous</button>
+              <button id="nextBtn" class="btn btn-primary" type="button">Next</button>
+              <button id="registerBtn" class="btn btn-primary" type="submit" style="display: none;">
+                <span class="btn-text">Register</span>
+                <span class="spinner" aria-hidden="true"></span>
+              </button>
+              <button id="resetBtn" class="btn btn-secondary" type="reset">Reset</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div id="successModal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <h3 id="modalTitle">Registration Completed</h3>
+        <p>Student Registration Completed Successfully</p>
+        <button id="modalOkBtn" class="btn btn-primary" type="button">OK</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
