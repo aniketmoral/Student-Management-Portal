@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Profile — Student Management Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-start:   #0a0f1e;
+      --bg-end:     #0d1b2a;
+      --primary:    #00d4ff;
+      --accent:     #7c3aed;
+      --glass-bg:   rgba(255,255,255,0.03);
+      --glass-bdr:  rgba(255,255,255,0.10);
+      --text-muted: rgba(255,255,255,0.55);
+      --card-shadow:0 8px 32px rgba(0,0,0,0.25);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: radial-gradient(circle at top left, var(--bg-start), var(--bg-end) 80%, #050914 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 2rem;
+    }
+
+    /* Animated orbs */
+    .page-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.4; animation: drift 14s ease-in-out infinite alternate; }
+    .orb-one   { width: 240px; height: 240px; background: rgba(91,124,255,0.4);   top: 8%;    left: 10%; }
+    .orb-two   { width: 300px; height: 300px; background: rgba(49,194,174,0.22);  top: 40%;   right: 5%; animation-duration: 18s; }
+    .orb-three { width: 220px; height: 220px; background: rgba(162,84,255,0.22);  bottom: 6%; left: 30%; animation-duration: 16s; }
+    @keyframes drift { from{transform:translate3d(0,0,0) scale(1);} to{transform:translate3d(25px,-30px,0) scale(1.08);} }
+
+    .glass-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-bdr);
+      border-radius: 20px; padding: 2.5rem; width: 100%; max-width: 600px;
+      backdrop-filter: blur(14px); box-shadow: var(--card-shadow);
+      position: relative; z-index: 1;
+      animation: slideUp 0.6s ease both;
+    }
+    @keyframes slideUp { from{opacity:0;transform:translateY(28px);} to{opacity:1;transform:translateY(0);} }
+
+    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+    .back-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.2rem; transition: color 0.2s; }
+    .back-btn:hover { color: #fff; }
+    h1 { font-size: 1.8rem; font-weight: 700; margin: 0; }
+    h1 span { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .form-group { margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    @media(max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+    
+    label { font-size: 0.8rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+    input, select {
+      width: 100%; padding: 0.85rem 1rem; border-radius: 12px;
+      background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1);
+      color: #fff; font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+      outline: none; transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    input:focus, select:focus {
+      border-color: rgba(0,212,255,0.5); box-shadow: 0 0 0 4px rgba(0,212,255,0.1);
+    }
+    select option { background: #0a0f1e; color: #fff; }
+
+    .btn-submit {
+      width: 100%; margin-top: 1.5rem; padding: 14px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; font-family: 'Poppins', sans-serif; font-size: 1rem;
+      font-weight: 600; cursor: pointer; box-shadow: 0 6px 20px rgba(124,58,237,0.3);
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(124,58,237,0.45); }
+    .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+    .alert { padding: 1rem; border-radius: 8px; font-size: 0.85rem; display: none; margin-bottom: 1rem; }
+    .alert.success { background: rgba(52,211,153,0.15); border: 1px solid rgba(52,211,153,0.3); color: #34d399; }
+    .alert.error { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #f87171; }
+    .error-text { color: #f87171; font-size: 0.75rem; margin-top: 0.25rem; display: none; }
+
+    @media(max-width:480px) {
+      body { padding: 1.2rem; }
+      .glass-card { padding: 1.5rem; border-radius: 14px; }
+      h1 { font-size: 1.4rem; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .btn-submit { font-size: 0.92rem; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div>
+  </div>
+
+  <main class="glass-card">
+    <div class="header-row">
+      <button class="back-btn" onclick="window.location.href='dashboard.html'" title="Back to Dashboard">←</button>
+      <h1>Edit <span>Profile</span></h1>
+      <div style="width:24px;"></div> <!-- spacer -->
+    </div>
+
+    <div id="alertMsg" class="alert"></div>
+
+    <form id="editProfileForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="first_name">First Name</label>
+          <input type="text" id="first_name" required />
+          <span class="error-text" id="firstNameErr"></span>
+        </div>
+        <div class="form-group">
+          <label for="last_name">Last Name</label>
+          <input type="text" id="last_name" required />
+          <span class="error-text" id="lastNameErr"></span>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" />
+        <span class="error-text" id="emailErr"></span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" />
+        </div>
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <select id="gender">
+            <option value="">Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="blood_group">Blood Group</label>
+        <select id="blood_group">
+          <option value="">Select</option>
+          <option value="A+">A+</option><option value="A-">A-</option>
+          <option value="B+">B+</option><option value="B-">B-</option>
+          <option value="O+">O+</option><option value="O-">O-</option>
+          <option value="AB+">AB+</option><option value="AB-">AB-</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-submit" id="saveBtn">Save Changes</button>
+    </form>
+  </main>
+
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) window.location.href = 'login.html';
+
+    const form = document.getElementById('editProfileForm');
+    const alertMsg = document.getElementById('alertMsg');
+    const saveBtn = document.getElementById('saveBtn');
+
+    function showAlert(msg, isSuccess) {
+      alertMsg.textContent = msg;
+      alertMsg.className = 'alert ' + (isSuccess ? 'success' : 'error');
+      alertMsg.style.display = 'block';
+    }
+
+    // Converts ISO datetime (e.g. "2001-11-10T18:30:00.000Z") OR plain date to "YYYY-MM-DD"
+    function toDateInput(value) {
+      if (!value) return '';
+      // Already in YYYY-MM-DD format
+      if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+      // ISO string — take only the date part
+      return value.split('T')[0];
+    }
+
+    // Load current profile
+    async function loadProfile() {
+      try {
+        const res = await fetch('/api/student/profile', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (data.success && data.profile) {
+          document.getElementById('first_name').value = data.profile.first_name || '';
+          document.getElementById('last_name').value = data.profile.last_name || '';
+          document.getElementById('email').value = data.profile.email || '';
+          document.getElementById('dob').value = toDateInput(data.profile.dob);
+          document.getElementById('gender').value = data.profile.gender || '';
+          document.getElementById('blood_group').value = data.profile.blood_group || '';
+        } else {
+          throw new Error('Failed to load profile');
+        }
+      } catch (e) {
+        showAlert('Error loading profile data.', false);
+      }
+    }
+
+    loadProfile();
+
+    // Handle form submit
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Clear previous inline errors
+      document.getElementById('firstNameErr').style.display = 'none';
+      document.getElementById('lastNameErr').style.display = 'none';
+      document.getElementById('emailErr').style.display = 'none';
+      
+      const first_name = document.getElementById('first_name').value.trim();
+      const last_name = document.getElementById('last_name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      
+      let isValid = true;
+      const nameRegex = /^[A-Za-z\s]+$/;
+      
+      if (first_name.length < 2 || first_name.length > 30 || !nameRegex.test(first_name)) {
+        const errEl = document.getElementById('firstNameErr');
+        errEl.textContent = 'Only alphabets and spaces allowed (2-30 chars).';
+        errEl.style.display = 'block';
+        isValid = false;
+      }
+      
+      if (last_name.length < 2 || last_name.length > 30 || !nameRegex.test(last_name)) {
+        const errEl = document.getElementById('lastNameErr');
+        errEl.textContent = 'Only alphabets and spaces allowed (2-30 chars).';
+        errEl.style.display = 'block';
+        isValid = false;
+      }
+      
+      if (email) {
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+        if (!emailRegex.test(email)) {
+          const errEl = document.getElementById('emailErr');
+          errEl.textContent = 'Please enter a valid @gmail.com address.';
+          errEl.style.display = 'block';
+          isValid = false;
+        }
+      }
+      
+      if (!isValid) return;
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+      
+      const payload = {
+        first_name: first_name,
+        last_name: last_name,
+        email: email,
+        dob: document.getElementById('dob').value,
+        gender: document.getElementById('gender').value,
+        blood_group: document.getElementById('blood_group').value
+      };
+
+      try {
+        const res = await fetch('/api/student/profile', {
+          method: 'PUT',
+          headers: { 
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json' 
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          showAlert('Profile updated successfully!', true);
+          setTimeout(() => { window.location.href = 'dashboard.html'; }, 1500);
+        } else {
+          showAlert(data.message || 'Failed to update profile.', false);
+        }
+      } catch (err) {
+        showAlert('An error occurred while saving.', false);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save Changes';
+      }
+    });
+  </script>
+</body>
+</html>

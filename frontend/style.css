@@ -830,3 +830,71 @@ body {
     width: 100%;
   }
 }
+
+@media (max-width: 480px) {
+  body { padding: 5rem 0.6rem 1rem; }
+  .form-card { padding: 18px; border-radius: 18px; }
+  .step-indicator li span { display: none; }
+  .step-dot { width: 28px; height: 28px; font-size: 0.75rem; }
+  .section-block { padding: 12px; }
+  .form-heading h2 { font-size: 1.2rem; }
+  .wizard-progress { padding: 10px; }
+  .progress-meta { font-size: 0.82rem; }
+  .hero-content { display: none; }
+  .hero-card { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   OR Divider + Login link  (below registration form)
+   ============================================================ */
+
+/* Horizontal rule with "OR" centred — identical to login.css .divider */
+.form-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.78rem;
+  margin: 22px 0 14px;
+}
+.form-divider::before,
+.form-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* "Already have an account? Login" row */
+.form-login-row {
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0 0 6px;
+}
+
+.form-login-link {
+  color: #00d4ff;           /* cyan accent */
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 4px;
+  transition: text-shadow 0.25s ease, opacity 0.25s ease;
+}
+.form-login-link:hover {
+  text-decoration: underline;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.6);
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    display: none !important;
+  }
+  .hero-card {
+    grid-template-columns: 1fr;
+  }
+  .form-card {
+    width: 100%;
+    max-width: 100%;
+  }
+}

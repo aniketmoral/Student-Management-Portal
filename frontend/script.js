@@ -554,27 +554,8 @@ function validateCurrentStep() {
       break;
     }
     case 5: {
-      const photo = document.getElementById("photo");
-      const signature = document.getElementById("signature");
       const terms = document.getElementById("terms");
       const termsError = document.querySelector(".terms-error");
-
-      const photoResult = validateFile(photo, 2, "Photo");
-      const signatureResult = validateFile(signature, 1, "Signature");
-
-      if (!photoResult.valid) {
-        setFieldState(photo, false, photoResult.message);
-        isValid = false;
-      } else {
-        setFieldState(photo, true);
-      }
-
-      if (!signatureResult.valid) {
-        setFieldState(signature, false, signatureResult.message);
-        isValid = false;
-      } else {
-        setFieldState(signature, true);
-      }
 
       if (!terms.checked) {
         termsError.textContent = "You must accept the terms and conditions.";
@@ -582,6 +563,21 @@ function validateCurrentStep() {
       } else {
         termsError.textContent = "";
       }
+      break;
+    }
+    case 6: {
+      const a1 = document.getElementById("securityA1");
+      const a2 = document.getElementById("securityA2");
+      const a3 = document.getElementById("securityA3");
+      const a4 = document.getElementById("securityA4");
+
+      [a1, a2, a3, a4].forEach((input) => {
+        isValid = validateRequiredField(input, "Answer is required.") && isValid;
+        if (input.value && input.value.trim().length < 3) {
+          setFieldState(input, false, "Answer must be at least 3 characters.");
+          isValid = false;
+        }
+      });
       break;
     }
     default:
@@ -662,6 +658,14 @@ function collectFormData() {
     parent_mobile: document.getElementById("parentMobile")?.value?.trim() || "",
     username: document.getElementById("username")?.value?.trim() || "",
     password: document.getElementById("password")?.value || "",
+    security_q1: "What is the name of your first school?",
+    security_a1: document.getElementById("securityA1")?.value?.trim() || "",
+    security_q2: "What is your mother's maiden name?",
+    security_a2: document.getElementById("securityA2")?.value?.trim() || "",
+    security_q3: "What was the name of your childhood best friend?",
+    security_a3: document.getElementById("securityA3")?.value?.trim() || "",
+    security_q4: "What is the name of your hometown?",
+    security_a4: document.getElementById("securityA4")?.value?.trim() || "",
   };
 
   Object.keys(payload).forEach((key) => {

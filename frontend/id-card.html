@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download ID Card — Student Management Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-start:   #0a0f1e;
+      --bg-end:     #0d1b2a;
+      --primary:    #00d4ff;
+      --accent:     #7c3aed;
+      --glass-bg:   rgba(255,255,255,0.03);
+      --glass-bdr:  rgba(255,255,255,0.10);
+      --text-muted: rgba(255,255,255,0.55);
+      --card-shadow:0 8px 32px rgba(0,0,0,0.25);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: radial-gradient(circle at top left, var(--bg-start), var(--bg-end) 80%, #050914 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4rem 2rem;
+      overflow-x: hidden;
+    }
+
+    /* Animated orbs */
+    .page-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.4; animation: drift 14s ease-in-out infinite alternate; }
+    .orb-one   { width: 240px; height: 240px; background: rgba(91,124,255,0.4);   top: 8%;    left: 10%; }
+    .orb-two   { width: 300px; height: 300px; background: rgba(49,194,174,0.22);  top: 40%;   right: 5%; animation-duration: 18s; }
+    .orb-three { width: 220px; height: 220px; background: rgba(162,84,255,0.22);  bottom: 6%; left: 30%; animation-duration: 16s; }
+    @keyframes drift { from{transform:translate3d(0,0,0) scale(1);} to{transform:translate3d(25px,-30px,0) scale(1.08);} }
+
+    .container {
+      width: 100%; max-width: 600px; position: relative; z-index: 1;
+      animation: slideUp 0.6s ease both;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    @keyframes slideUp { from{opacity:0;transform:translateY(28px);} to{opacity:1;transform:translateY(0);} }
+
+    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; width: 100%; }
+    .back-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.2rem; transition: color 0.2s; }
+    .back-btn:hover { color: #fff; }
+    h1 { font-size: 1.8rem; font-weight: 700; margin: 0; }
+    h1 span { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .btn-print {
+      padding: 10px 24px; border: none; border-radius: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+      font-weight: 700; letter-spacing: 0.04em; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(124,58,237,0.3);
+      transition: transform 0.22s, box-shadow 0.22s; margin-bottom: 2rem;
+    }
+    .btn-print:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(124,58,237,0.45); }
+
+    /* ── ID CARD COMPONENT ── */
+    .id-card-wrap {
+      width: 320px;
+      height: 480px;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      color: #111;
+    }
+    
+    .id-header {
+      background: linear-gradient(135deg, #0a0f1e, #1a2342);
+      color: #fff;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      position: relative;
+    }
+    .id-header h2 { font-size: 1rem; margin: 0; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+    .id-header p { font-size: 0.65rem; color: #00d4ff; margin: 0; margin-top: 0.2rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    
+    .id-body {
+      flex: 1; padding: 1.5rem 1rem; display: flex; flex-direction: column; align-items: center; position: relative;
+    }
+    .id-avatar {
+      width: 110px; height: 110px; border-radius: 12px; background: #e2e8f0; border: 4px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-top: -3.5rem; display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; color: #94a3b8; overflow: hidden; position: relative; z-index: 2;
+    }
+    .id-name { font-size: 1.25rem; font-weight: 700; margin-top: 1rem; text-align: center; color: #0f172a; line-height: 1.2; }
+    .id-sub { font-size: 0.8rem; font-weight: 600; color: #64748b; margin-top: 0.1rem; }
+    
+    .id-details { width: 100%; margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .id-d-group { display: flex; flex-direction: column; gap: 0.1rem; }
+    .id-d-label { font-size: 0.55rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; letter-spacing: 0.05em; }
+    .id-d-val { font-size: 0.75rem; font-weight: 600; color: #334155; word-wrap: break-word; }
+    
+    .id-footer { background: #f8fafc; padding: 0.8rem 1rem; text-align: center; border-top: 2px solid #e2e8f0; font-size: 0.65rem; font-weight: 600; color: #64748b; }
+
+    @media(max-width:480px) {
+      body { padding: 1.2rem; }
+      h1 { font-size: 1.4rem; }
+      .glass-card { padding: 1.2rem; border-radius: 14px; }
+      .id-card-wrapper { transform: scale(0.9); transform-origin: top center; margin-bottom: -1rem; }
+      .btn-print { width: 100%; justify-content: center; }
+    }
+
+    /* ── PRINT STYLES ── */
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; min-height: auto; align-items: flex-start; justify-content: flex-start; }
+      .page-bg, .header-row, .btn-print { display: none !important; }
+      .container { max-width: none; width: 100%; padding: 0; animation: none; margin: 0; align-items: flex-start; }
+      .id-card-wrap { box-shadow: none !important; border: 1px solid #ccc; transform: none; margin: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div>
+  </div>
+
+  <div class="container">
+    <div class="header-row">
+      <button class="back-btn" onclick="window.location.href='dashboard.html'" title="Back to Dashboard">←</button>
+      <h1>Download <span>ID Card</span></h1>
+      <div style="width:24px;"></div>
+    </div>
+
+    <button class="btn-print" onclick="window.print()">🖨️ Print ID Card</button>
+
+    <!-- The actual ID Card -->
+    <div class="id-card-wrap">
+      <div class="id-header">
+        <h2>Student Management Portal</h2>
+        <p>Identity Card</p>
+      </div>
+      <div class="id-body">
+        <div class="id-avatar" id="idAvatar">👤</div>
+        <div class="id-name" id="idName">Loading...</div>
+        <div class="id-sub" id="idStudentId">--</div>
+        
+        <div class="id-details">
+          <div class="id-d-group">
+            <span class="id-d-label">Username</span>
+            <span class="id-d-val" id="idUsername">--</span>
+          </div>
+          <div class="id-d-group">
+            <span class="id-d-label">DOB</span>
+            <span class="id-d-val" id="idDob">--</span>
+          </div>
+          <div class="id-d-group" style="grid-column: 1 / -1;">
+            <span class="id-d-label">Email</span>
+            <span class="id-d-val" id="idEmail">--</span>
+          </div>
+          <div class="id-d-group">
+            <span class="id-d-label">Blood Group</span>
+            <span class="id-d-val" id="idBlood">--</span>
+          </div>
+          <div class="id-d-group">
+            <span class="id-d-label">Course</span>
+            <span class="id-d-val" id="idCourse">B.Tech</span>
+          </div>
+        </div>
+      </div>
+      <div class="id-footer">
+        This is a computer generated identity card.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) window.location.href = 'login.html';
+
+    async function loadIdCardInfo() {
+      try {
+        const res = await fetch('/api/student/profile', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (data.success && data.profile) {
+          const profile = data.profile;
+          document.getElementById('idName').textContent = `${profile.first_name || ''} ${profile.last_name || ''}`.trim() || 'N/A';
+          document.getElementById('idStudentId').textContent = profile.student_id ? `ID: ${profile.student_id}` : 'ID: N/A';
+          document.getElementById('idUsername').textContent = profile.username || 'N/A';
+          document.getElementById('idEmail').textContent = profile.email || 'N/A';
+          document.getElementById('idDob').textContent = profile.dob || 'N/A';
+          document.getElementById('idBlood').textContent = profile.blood_group || 'N/A';
+          document.getElementById('idCourse').textContent = profile.course || 'N/A';
+          
+          if(profile.first_name) {
+             document.getElementById('idAvatar').textContent = profile.first_name.charAt(0).toUpperCase();
+             document.getElementById('idAvatar').style.fontSize = '3.5rem';
+             document.getElementById('idAvatar').style.fontWeight = '800';
+             document.getElementById('idAvatar').style.color = '#3b82f6';
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load profile details for ID Card', err);
+      }
+    }
+
+    loadIdCardInfo();
+  </script>
+</body>
+</html>

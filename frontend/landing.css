@@ -460,3 +460,13 @@ body {
     margin-top: 1.1rem;
   }
 }
+
+@media (max-width: 480px) {
+  .brand { font-size: 0.85rem; }
+  .hero-panel { padding: 1.8rem 1rem 2rem; border-radius: 20px; }
+  .hero-copy h1 { font-size: 1.5rem; }
+  .hero-description { font-size: 0.85rem; }
+  .hero-actions { gap: 0.6rem; }
+  .btn { padding: 0.75rem 1.4rem; font-size: 0.9rem; }
+  .footer { padding: 1.2rem; font-size: 0.72rem; }
+}

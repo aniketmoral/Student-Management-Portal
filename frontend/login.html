@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — Student Management Portal</title>
+    <meta name="description" content="Login to your Student Management Portal account to access your academic profile and records." />
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Login styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="login.css" />
+  </head>
+
+  <body>
+    <!-- ============================================================
+         ANIMATED BACKGROUND  (identical to landing.html)
+         ============================================================ -->
+    <div class="page-bg" aria-hidden="true">
+      <div class="grid-lines"></div>
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+      <div class="orb orb-three"></div>
+      <div class="particle particle-a"></div>
+      <div class="particle particle-b"></div>
+      <div class="particle particle-c"></div>
+    </div>
+
+    <!-- ============================================================
+         NAVBAR  (identical to landing.html)
+         ============================================================ -->
+    <header class="topbar" id="topbar">
+      <a href="landing.html" class="brand">Student Management Portal</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="landing.html">Home</a>
+      </nav>
+    </header>
+
+    <!-- ============================================================
+         MAIN — full-screen centred
+         ============================================================ -->
+    <main class="login-shell">
+      <section class="login-hero-card">
+        <!-- Left Info Panel -->
+        <div class="login-info-panel">
+          <span class="login-badge">University Admission Portal</span>
+          <h1>Student Login</h1>
+          <p>
+            Access your academic dashboard, track records, and manage your student profile securely.
+          </p>
+          <ul class="login-feature-list">
+            <li><i class="fa-solid fa-shield-halved"></i> Secure account access</li>
+            <li><i class="fa-solid fa-gauge-high"></i> Fast dashboard performance</li>
+            <li><i class="fa-solid fa-chart-line"></i> Academic progress tracking</li>
+          </ul>
+        </div>
+
+        <div class="login-card" role="main">
+
+        <!-- Card header: glowing icon + headings -->
+        <div class="card-header">
+          <div class="lock-icon-wrap" aria-hidden="true">
+            <!-- Inline SVG lock icon -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h1>Welcome Back</h1>
+          <p>Login to your Student Portal</p>
+        </div>
+
+        <!-- =========== LOGIN FORM =========== -->
+        <form class="login-form" id="loginForm" novalidate autocomplete="off">
+
+          <!-- Global server error -->
+          <div class="form-error" id="formError" role="alert" aria-live="polite"></div>
+
+          <!-- Username field -->
+          <div class="field-group">
+            <label for="username">Username</label>
+            <div class="input-wrap">
+              <!-- User icon -->
+              <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                class="login-input"
+                placeholder="Enter your username"
+                autocomplete="username"
+                spellcheck="false"
+                required
+              />
+            </div>
+            <span class="field-error" id="usernameError" aria-live="polite"></span>
+          </div>
+
+          <!-- Password field -->
+          <div class="field-group">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <!-- Lock icon -->
+              <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                class="login-input has-eye"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <!-- Eye toggle button -->
+              <button
+                type="button"
+                class="eye-toggle"
+                id="eyeToggle"
+                aria-label="Toggle password visibility"
+              >
+                <!-- Eye open (default) -->
+                <svg id="eyeIcon" viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+            <span class="field-error" id="passwordError" aria-live="polite"></span>
+          </div>
+
+          <div class="forgot-row">
+            <a href="forgot-password.html" class="forgot-link">Forgot Password?</a>
+          </div>
+
+          <!-- Login button -->
+          <button type="submit" class="login-btn ripple" id="loginBtn">
+            Login
+          </button>
+
+          <!-- OR divider -->
+          <div class="divider" aria-hidden="true">OR</div>
+
+          <!-- Sign-up link -->
+          <p class="register-row">
+            Don't have an account?
+            <a href="index.html">Sign Up</a>
+          </p>
+
+        </form>
+      </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         JAVASCRIPT
+         ============================================================ -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+
+        /* ── DOM refs ── */
+        const form          = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const usernameError = document.getElementById('usernameError');
+        const passwordError = document.getElementById('passwordError');
+        const formError     = document.getElementById('formError');
+        const loginBtn      = document.getElementById('loginBtn');
+        const eyeToggle     = document.getElementById('eyeToggle');
+        const eyeIcon       = document.getElementById('eyeIcon');
+        const topbar        = document.getElementById('topbar');
+
+        /* ── Navbar scroll effect ── */
+        window.addEventListener('scroll', () => {
+          topbar.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        /* ── Password show/hide toggle ── */
+        // SVG paths for eye open and eye off
+        const EYE_OPEN = `
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>`;
+        const EYE_OFF = `
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20
+                   c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94
+                   M9.9 4.24A9.12 9.12 0 0 1 12 4
+                   c7 0 11 8 11 8
+                   a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07
+                   a3 3 0 1 1-4.24-4.24"></path>
+          <line x1="1" y1="1" x2="23" y2="23"></line>`;
+
+        eyeToggle.addEventListener('click', () => {
+          const isHidden = passwordInput.type === 'password';
+          passwordInput.type = isHidden ? 'text' : 'password';
+          eyeIcon.innerHTML  = isHidden ? EYE_OFF : EYE_OPEN;
+          eyeToggle.setAttribute('aria-label',
+            isHidden ? 'Hide password' : 'Show password'
+          );
+        });
+
+        /* ── Ripple effect on login button ── */
+        loginBtn.addEventListener('click', (e) => {
+          const rect   = loginBtn.getBoundingClientRect();
+          const ripple = document.createElement('span');
+          ripple.className    = 'ripple-effect';
+          ripple.style.left   = `${e.clientX - rect.left}px`;
+          ripple.style.top    = `${e.clientY - rect.top}px`;
+          loginBtn.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 700);
+        });
+
+        /* ── Clear errors on input ── */
+        usernameInput.addEventListener('input', () => clearError(usernameInput, usernameError));
+        passwordInput.addEventListener('input', () => clearError(passwordInput, passwordError));
+
+        /* ── Validation helpers ── */
+        function clearError(input, errEl) {
+          input.classList.remove('input-error');
+          errEl.textContent = '';
+          hideFormError();
+        }
+
+        function showError(input, errEl, msg) {
+          input.classList.add('input-error');
+          errEl.textContent = msg;
+          input.focus();
+        }
+
+        function hideFormError() {
+          formError.textContent = '';
+          formError.classList.remove('visible');
+        }
+
+        function showFormError(msg) {
+          formError.textContent = msg;
+          formError.classList.add('visible');
+        }
+
+        function validateFields() {
+          const username = usernameInput.value.trim();
+          const password = passwordInput.value;
+          let valid = true;
+
+          // Reset
+          usernameInput.classList.remove('input-error');
+          passwordInput.classList.remove('input-error');
+          usernameError.textContent = '';
+          passwordError.textContent = '';
+
+          if (username === '') {
+            showError(usernameInput, usernameError, 'Username is required.');
+            valid = false;
+          } else if (username.length < 4) {
+            showError(usernameInput, usernameError, 'Username must be at least 4 characters.');
+            valid = false;
+          }
+
+          if (password === '') {
+            if (valid) passwordInput.focus();
+            passwordInput.classList.add('input-error');
+            passwordError.textContent = 'Password is required.';
+            valid = false;
+          } else if (password.length < 8) {
+            if (valid) passwordInput.focus();
+            passwordInput.classList.add('input-error');
+            passwordError.textContent = 'Password must be at least 8 characters.';
+            valid = false;
+          }
+
+          return valid;
+        }
+
+        /* ── Button loading state ── */
+        function setLoading(on) {
+          loginBtn.disabled    = on;
+          loginBtn.textContent = on ? 'Logging in...' : 'Login';
+        }
+
+        /* ── Form submit ── */
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          hideFormError();
+
+          if (!validateFields()) return;
+
+          setLoading(true);
+
+          try {
+            const response = await fetch('/api/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                username: usernameInput.value.trim(),
+                password: passwordInput.value,
+              }),
+            });
+
+            const result = await response.json().catch(() => ({
+              success: false,
+              message: 'Invalid server response.',
+            }));
+
+            if (!response.ok) {
+              throw new Error(result.message || 'Login failed. Please try again.');
+            }
+
+            /* ── Success — store token and redirect to dashboard ── */
+            if (result.token) {
+              localStorage.setItem('token', result.token);
+            }
+            window.location.href = 'dashboard.html';
+
+          } catch (err) {
+            showFormError(err.message || 'An unexpected error occurred. Please try again.');
+          } finally {
+            setLoading(false);
+          }
+        });
+
+      }); // DOMContentLoaded
+    </script>
+  </body>
+</html>
