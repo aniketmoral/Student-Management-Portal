@@ -16,8 +16,38 @@ console.log('[BOOT] JWT_SECRET loaded:', JWT_SECRET ? '✅ (set)' : '❌ (missin
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors({ origin: true, credentials: true }));
+// 1. Strict CORS configuration
+const allowedOrigins = [
+  'http://localhost:5000',
+  'http://127.0.0.1:5500',
+  'https://student-portal22.netlify.app',
+  /\.netlify\.app$/
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    if (!origin) return callback(null, true);
+    const isAllowed = allowedOrigins.some(allowed => {
+      if (allowed instanceof RegExp) return allowed.test(origin);
+      return allowed === origin;
+    });
+    if (isAllowed) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
 app.use(express.json());
+
+// 2. Health check endpoint (placed before static files and catch-all routes)
+app.get('/api/health', (req, res) => {
+  res.status(200).json({ status: "ok", message: "Backend is running" });
+});
 
 // Serve static frontend files (index: false prevents auto-serving index.html at /)
 app.use(express.static(path.join(__dirname, '..', 'frontend'), { index: false }));
