@@ -60,6 +60,11 @@ const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
+  ...(process.env.DB_HOST && process.env.DB_HOST !== 'localhost' && process.env.DB_HOST !== '127.0.0.1' && {
+    ssl: {
+      rejectUnauthorized: false
+    }
+  })
 });
 
 async function initializeDatabase() {
@@ -112,13 +117,17 @@ async function initializeDatabase() {
     for (let i = 1; i <= 4; i++) {
       await pool.execute(`
         ALTER TABLE students
-        ADD COLUMN IF NOT EXISTS security_q${i} VARCHAR(255) NOT NULL DEFAULT ''
-      `).catch(() => {});
+        ADD COLUMN security_q${i} VARCHAR(255) NOT NULL DEFAULT ''
+      `).catch(err => {
+        if (err.code !== 'ER_DUP_FIELDNAME') console.error('Error adding security_q' + i, err.message);
+      });
       
       await pool.execute(`
         ALTER TABLE students
-        ADD COLUMN IF NOT EXISTS security_a${i} VARCHAR(255) NOT NULL DEFAULT ''
-      `).catch(() => {});
+        ADD COLUMN security_a${i} VARCHAR(255) NOT NULL DEFAULT ''
+      `).catch(err => {
+        if (err.code !== 'ER_DUP_FIELDNAME') console.error('Error adding security_a' + i, err.message);
+      });
     }
 
     console.log('Database schema ready.');
